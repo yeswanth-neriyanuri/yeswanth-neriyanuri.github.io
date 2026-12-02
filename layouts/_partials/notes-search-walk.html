@@ -1,0 +1,7 @@
+{{- /* Every page under a notes section, in tree order. Notes cascade `list: local`, so they aren't in site.Pages. */ -}}
+{{- $pages := slice }}
+{{- range .Pages }}
+  {{- $pages = $pages | append . }}
+  {{- if .IsSection }}{{ $pages = $pages | append (partial "notes-search-walk" .) }}{{ end }}
+{{- end }}
+{{- return $pages }}

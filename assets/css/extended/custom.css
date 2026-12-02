@@ -123,3 +123,11 @@
 
 /* Notes search sits inside .post-content on the Notes page, whose list padding would indent the results. */
 .post-content .searchResults { padding: 0; }
+
+/* Revision page (layouts/notes-revision.html): one collapsible question per line, answers indented under it. */
+.notes-revision h2 { margin: 40px 0 8px; }
+.notes-revision h3 { margin: 24px 0 8px; }
+.notes-revision details { margin: 6px 0; }
+.notes-revision summary { cursor: pointer; }
+.notes-revision details[open] { padding: 4px 0 4px 16px; border-left: 2px solid var(--border); }
+.notes-revision details[open] summary { font-weight: 600; margin-left: -16px; }

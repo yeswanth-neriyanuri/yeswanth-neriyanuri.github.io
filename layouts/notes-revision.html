@@ -1,0 +1,51 @@
+{{- /* Every note's interview questions on one page, answers hidden until clicked.
+     A question is an h3 under the note's "## Interview questions"; on a page with `qa: true`, every h3 is one. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="post-content notes-revision">
+  {{- .Content }}
+  {{- range (site.GetPage "/notes").Sections }}
+    {{- $topic := .Title }}
+    {{- $notes := slice }}
+    {{- range partial "notes-search-walk" . }}
+      {{- $qs := partial "notes-revision-questions" . }}
+      {{- if $qs }}{{ $notes = $notes | append (dict "page" . "qs" $qs) }}{{ end }}
+    {{- end }}
+    {{- with $notes }}
+      <h2>{{ $topic }}</h2>
+      {{- range . }}
+        <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+        {{- $page := .page }}
+        {{- range .qs }}
+          <details>
+            <summary>{{ .q | safeHTML }}</summary>
+            {{ .a | safeHTML }}
+            <p><a href="{{ $page.RelPermalink }}#{{ .id }}">Full answer in the note →</a></p>
+          </details>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}
+
+{{- define "_partials/notes-revision-questions" }}
+  {{- $html := "" }}
+  {{- if .Params.qa }}
+    {{- $html = .Content | replaceRE `(?s)<h2.*?</h2>` "" }}
+  {{- else if findRE `<h2 id="interview-questions"` .Content 1 }}
+    {{- $html = .Content | replaceRE `(?s)^.*?<h2 id="interview-questions"[^>]*>.*?</h2>` "" | replaceRE `(?s)<h2.*$` "" }}
+  {{- end }}
+  {{- /* Relative links (../x/, #y) point from the note, not from this page; root them at the note's URL. */ -}}
+  {{- $html = $html | replaceRE `href="([^/"][^":]*)"` (printf `href="%s$1"` .RelPermalink) }}
+  {{- $qs := slice }}
+  {{- range after 1 (split $html "<h3") }}
+    {{- with findRESubmatch `(?s)^[^>]*id="([^"]*)"[^>]*>(.*?)</h3>(.*)$` . 1 }}
+      {{- $m := index . 0 }}
+      {{- $qs = $qs | append (dict "id" (index $m 1) "q" (index $m 2) "a" (index $m 3)) }}
+    {{- end }}
+  {{- end }}
+  {{- return $qs }}
+{{- end }}
