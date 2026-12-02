@@ -32,15 +32,6 @@
   });
 </script>
 
-{{- define "_partials/notes-search-walk" }}
-  {{- $pages := slice }}
-  {{- range .Pages }}
-    {{- $pages = $pages | append . }}
-    {{- if .IsSection }}{{ $pages = $pages | append (partial "notes-search-walk" .) }}{{ end }}
-  {{- end }}
-  {{- return $pages }}
-{{- end }}
-
 {{- define "_partials/notes-search-entry" }}
   {{- /* Drop scripts first: the excalidraw shortcode inlines the whole diagram, images included. */ -}}
   {{- $text := .Content | replaceRE `(?s)<script.*?</script>` "" | plainify | htmlUnescape }}
