@@ -1,5 +1,7 @@
-{{- /* Every note's interview questions on one page, answers hidden until clicked.
-     A question is an h3 under the note's "## Interview questions"; on a page with `qa: true`, every h3 is one. */ -}}
+{{- /* Revision pages. With no `topic` param: an index of topics with question counts, each linking to
+     <topic>/revision/. With `topic` (pages made by notes/_content.gotmpl): that topic's interview questions,
+     answers hidden until clicked. A question is an h3 under the note's "## Interview questions"; on a page
+     with `qa: true`, every h3 is one. One page per topic keeps each encrypted download small. */ -}}
 {{- define "main" }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
@@ -7,29 +9,44 @@
 </header>
 <div class="post-content notes-revision">
   {{- .Content }}
-  {{- range (site.GetPage "/notes").Sections }}
-    {{- $topic := .Title }}
-    {{- $notes := slice }}
-    {{- range partial "notes-search-walk" . }}
-      {{- $qs := partial "notes-revision-questions" . }}
-      {{- if $qs }}{{ $notes = $notes | append (dict "page" . "qs" $qs) }}{{ end }}
+  {{- with .Params.topic }}
+    {{- range partial "notes-revision-notes" (site.GetPage (printf "/notes/%s" .)) }}
+      <h2><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h2>
+      {{- $page := .page }}
+      {{- range .qs }}
+        <details>
+          <summary>{{ .q | safeHTML }}</summary>
+          {{ .a | safeHTML }}
+          <p><a href="{{ $page.RelPermalink }}#{{ .id }}">Full answer in the note →</a></p>
+        </details>
+      {{- end }}
+    {{- else }}
+      <p>No interview questions in this topic yet.</p>
     {{- end }}
-    {{- with $notes }}
-      <h2>{{ $topic }}</h2>
-      {{- range . }}
-        <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
-        {{- $page := .page }}
-        {{- range .qs }}
-          <details>
-            <summary>{{ .q | safeHTML }}</summary>
-            {{ .a | safeHTML }}
-            <p><a href="{{ $page.RelPermalink }}#{{ .id }}">Full answer in the note →</a></p>
-          </details>
-        {{- end }}
+  {{- else }}
+    <ul>
+    {{- range (site.GetPage "/notes").Sections }}
+      {{- $n := 0 }}
+      {{- range partial "notes-revision-notes" . }}{{ $n = add $n (len .qs) }}{{ end }}
+      {{- if $n }}
+      <li><a href="{{ .RelPermalink }}revision/">{{ .Title }}</a> · {{ $n }} questions</li>
       {{- end }}
     {{- end }}
+    </ul>
   {{- end }}
 </div>
+{{- end }}
+
+{{- /* The notes under a section that have questions: slice of (dict page, qs). Skips revision pages, which read the others. */ -}}
+{{- define "_partials/notes-revision-notes" }}
+  {{- $notes := slice }}
+  {{- range partial "notes-search-walk" . }}
+    {{- $p := . }}
+    {{- if ne .Layout "notes-revision" }}
+      {{- with partial "notes-revision-questions" . }}{{ $notes = $notes | append (dict "page" $p "qs" .) }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- return $notes }}
 {{- end }}
 
 {{- define "_partials/notes-revision-questions" }}
