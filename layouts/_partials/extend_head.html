@@ -3,6 +3,24 @@
 {{- if eq .Section "notes" }}
 <style>html{background:rgb(29,30,32)}html[data-theme=light]{background:#fff}</style>
 {{- end }}
+{{- /* Q&A pages (`qa: true`): each ### question becomes a click-to-reveal, like the Revision page. */ -}}
+{{- if .Params.qa }}
+<script>
+  addEventListener("DOMContentLoaded", () => {
+    for (const h of document.querySelectorAll(".post-content h3")) {
+      const d = document.createElement("details"), s = document.createElement("summary");
+      h.before(d); s.append(h); d.append(s);
+      // The answer is everything up to the next question or group heading.
+      while (d.nextSibling && !/^H[23]$/.test(d.nextSibling.nodeName)) d.append(d.nextSibling);
+    }
+    // A link to a question opens its answer: on arrival (from the Revision page), and from the TOC,
+    // whose clicks PaperMod turns into smooth scrolls without a hashchange.
+    const open = hash => document.getElementById(decodeURIComponent(hash.slice(1)))?.closest("details")?.setAttribute("open", "");
+    document.addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a) open(a.hash); });
+    open(location.hash);
+  });
+</script>
+{{- end }}
 {{- /* Highlights the table-of-contents entry for the section being read. */ -}}
 {{- if .Param "ShowToc" }}
 <script>
