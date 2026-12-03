@@ -74,7 +74,7 @@ enableRobotsTXT = true
 
   # Personal side of the site lives in the footer, away from the portfolio.
   [params.footer]
-    text = "Beyond software: [Photography](/photography/) · [Motorcycles](/motorcycles/)"
+    text = "[Notes](/notes/) · Beyond software: [Photography](/photography/) · [Motorcycles](/motorcycles/)"
 
   [[params.socialIcons]]
     name = "github"
