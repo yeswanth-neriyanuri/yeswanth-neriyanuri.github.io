@@ -78,7 +78,7 @@ enableRobotsTXT = true
 
   [[params.socialIcons]]
     name = "github"
-    url = "https://github.com/yeswanth-neriyanuri/yeswanth-neriyanuri.github.io"
+    url = "https://github.com/yeswanth-neriyanuri"
   [[params.socialIcons]]
     name = "linkedin"
     url = "https://www.linkedin.com/in/yeswanth-neriyanuri-3a9590a3"
