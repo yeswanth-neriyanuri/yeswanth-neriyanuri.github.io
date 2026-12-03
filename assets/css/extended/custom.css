@@ -113,6 +113,10 @@
         overflow-y: auto;
         font-size: 14px;
     }
+    /* Reserve the TOC's column inside the page, so the article and TOC are centred as one block
+       instead of the article alone (which left an empty band on the left). */
+    .main:has(details.toc) { max-width: calc(var(--main-width) + 280px + var(--gap) * 3); }
+    .post-single:has(details.toc) { padding-right: calc(280px + var(--gap)); }
 }
 
 /* The section currently on screen (set by layouts/_partials/extend_footer.html). */
