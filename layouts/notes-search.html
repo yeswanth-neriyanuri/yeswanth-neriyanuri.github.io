@@ -1,5 +1,6 @@
 {{- define "main" }}
 <header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
 </header>
 {{ partial "notes-search.html" . }}

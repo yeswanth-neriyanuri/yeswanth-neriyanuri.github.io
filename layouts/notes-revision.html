@@ -2,6 +2,7 @@
      A question is an h3 under the note's "## Interview questions"; on a page with `qa: true`, every h3 is one. */ -}}
 {{- define "main" }}
 <header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
 </header>
 <div class="post-content notes-revision">
