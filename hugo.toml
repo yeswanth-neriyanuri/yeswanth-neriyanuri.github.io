@@ -70,7 +70,7 @@ enableRobotsTXT = true
       url = "https://www.linkedin.com/in/yeswanth-neriyanuri-3a9590a3"
     [[params.cta.links]]
       name = "Email"
-      url = "mailto:hithisisyeshwanth@gmail.com"
+      url = "mailto:yeswanth.neriyanuri@gmail.com"
 
   # Personal side of the site lives in the footer, away from the portfolio.
   [params.footer]
@@ -84,7 +84,7 @@ enableRobotsTXT = true
     url = "https://www.linkedin.com/in/yeswanth-neriyanuri-3a9590a3"
   [[params.socialIcons]]
     name = "email"
-    url = "mailto:hithisisyeshwanth@gmail.com"
+    url = "mailto:yeswanth.neriyanuri@gmail.com"
 
   [params.fuseOpts]
     keys = ["title", "permalink", "summary", "content"]
