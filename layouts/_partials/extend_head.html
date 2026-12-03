@@ -7,6 +7,8 @@
 {{- if .Params.qa }}
 <script>
   addEventListener("DOMContentLoaded", () => {
+    // The TOC lists only the groups (h2); every question in it would just repeat the page.
+    document.querySelectorAll(".toc li ul").forEach(u => u.remove());
     for (const h of document.querySelectorAll(".post-content h3")) {
       const d = document.createElement("details"), s = document.createElement("summary");
       h.before(d); s.append(h); d.append(s);
