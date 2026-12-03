@@ -135,3 +135,9 @@
 .notes-revision summary { cursor: pointer; }
 .notes-revision details[open] { padding: 4px 0 4px 16px; border-left: 2px solid var(--border); }
 .notes-revision details[open] summary { font-weight: 600; margin-left: -16px; }
+
+/* Q&A pages (`qa: true`, script in extend_head.html): the question heading sits inside the summary line. */
+.post-single .post-content details > summary { cursor: pointer; margin: 24px 0 8px; }
+.post-single .post-content details > summary > h3 { display: inline; margin: 0; }
+.post-single .post-content details[open] { padding-left: 16px; border-left: 2px solid var(--border); }
+.post-single .post-content details[open] > summary { margin-left: -16px; }
