@@ -1,8 +1,3 @@
-{{- /* StatiCrypt swaps in the decrypted page, which has no background until the stylesheet loads;
-     on a hard refresh that download shows white. Inline the theme's background so it's never blank. */ -}}
-{{- if eq .Section "notes" }}
-<style>html{background:rgb(29,30,32)}html[data-theme=light]{background:#fff}</style>
-{{- end }}
 {{- /* Q&A pages (`qa: true`): each ### question becomes a click-to-reveal, like the Revision page. */ -}}
 {{- if .Params.qa }}
 <script>
