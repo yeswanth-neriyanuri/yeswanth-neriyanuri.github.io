@@ -143,5 +143,14 @@
 .post-single .post-content details[open] { padding-left: 16px; border-left: 2px solid var(--border); }
 .post-single .post-content details[open] > summary { margin-left: -16px; }
 
+/* Breadcrumbs: each crumb a soft chip, the nearest one (the parent page) emphasised. */
+.breadcrumbs { gap: 4px; margin-bottom: 12px; font-size: 16px; }
+.breadcrumbs a {
+  font-size: 16px; padding: 3px 10px; border-radius: 999px;
+  background: var(--tertiary); color: var(--secondary); transition: color .15s, background .15s;
+}
+.breadcrumbs a:hover { color: var(--primary); background: var(--border); }
+.breadcrumbs a:nth-last-child(2) { color: var(--primary); font-weight: 500; }
+.breadcrumbs svg { height: 14px; color: var(--secondary); opacity: .6; }
 /* PaperMod ends the breadcrumbs with a chevron pointing at nothing. */
 .breadcrumbs svg:last-child { display: none; }
