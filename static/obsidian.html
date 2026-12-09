@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Obsidian…</title>
+<style>
+  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #1d1e20; color: #dadadb; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  main { text-align: center; padding: 24px; }
+  a { color: #a78bfa; }
+</style>
+</head>
+<body>
+<main>
+  <p id="msg">Opening Obsidian…</p>
+  <p><a id="btn" href="#" hidden>Open in Obsidian</a></p>
+</main>
+<script>
+  // Bridge for apps (e.g. Notion) that only open http(s) links.
+  // Usage: /obsidian.html?u=obsidian://open?vault=...&file=...
+  // Everything after "u=" is taken raw, so the obsidian URL's own "&" params survive.
+  // Only obsidian:// URLs are followed; this page never redirects to a website.
+  (function () {
+    var s = location.search, i = s.indexOf("u="), u = i === -1 ? "" : s.slice(i + 2);
+    if (/^obsidian%3A/i.test(u)) { try { u = decodeURIComponent(u); } catch (e) { u = ""; } }
+    var msg = document.getElementById("msg"), btn = document.getElementById("btn");
+    if (!/^obsidian:\/\/[a-z-]+\?/i.test(u)) { msg.textContent = "No valid obsidian:// link given."; return; }
+    btn.href = u; btn.hidden = false;
+    msg.textContent = "Opening Obsidian… If nothing happens, click the link below.";
+    location.replace(u);
+  })();
+</script>
+</body>
+</html>
